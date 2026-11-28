@@ -1,6 +1,6 @@
 import { db } from './_db.js'
 import { authed } from './_auth.js'
-import { safe } from './_safe.js' 
+import { safe } from './_safe.js'
 
 async function handler(req, res) {
   if (!authed(req)) return res.status(401).json({ error: 'unauthorized' })
@@ -15,4 +15,4 @@ async function handler(req, res) {
   res.json({ catalog: cat?.items ?? null, settings, bills })
 }
 
-export default safe(handler) 
+export default safe(handler)

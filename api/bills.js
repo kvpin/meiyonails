@@ -1,11 +1,12 @@
 import { db } from './_db.js'
 import { authed } from './_auth.js'
 import { totalOf } from './_calc.js'
+import { safe } from './_safe.js'
 
 const ALPHA = 'abcdefghjkmnpqrstuvwxyz23456789'
 const makeCode = () => Array.from({ length: 6 }, () => ALPHA[Math.floor(Math.random() * ALPHA.length)]).join('')
 
-export default async function handler(req, res) {
+async function handler(req, res) {
   if (!authed(req)) return res.status(401).json({ error: 'unauthorized' })
   const c = (await db()).collection('bills')
 
@@ -40,3 +41,5 @@ export default async function handler(req, res) {
   }
   res.status(405).json({ error: 'Method not allowed' })
 }
+
+export default safe(handler)

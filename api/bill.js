@@ -1,6 +1,7 @@
 import { db } from './_db.js'
+import { safe } from './_safe.js'
 
-export default async function handler(req, res) {
+async function handler(req, res) {
   res.setHeader('Cache-Control', 'no-store')
   const d = await db()
   const b = await d.collection('bills').findOne({ code: String(req.query.c || '') })
@@ -15,3 +16,5 @@ export default async function handler(req, res) {
     settings: { logo: s.logo || '', logoSize: s.logoSize || 64, showLogo: s.showLogo ?? true, address: s.address, phone: s.phone, thanks: s.thanks },
   })
 }
+
+export default safe(handler)

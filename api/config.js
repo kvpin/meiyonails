@@ -1,7 +1,8 @@
 import { db } from './_db.js'
 import { authed } from './_auth.js'
+import { safe } from './_safe.js'
 
-export default async function handler(req, res) {
+async function handler(req, res) {
   if (!authed(req)) return res.status(401).json({ error: 'unauthorized' })
   if (req.method !== 'PUT') return res.status(405).json({ error: 'Method not allowed' })
   const c = (await db()).collection('config')
@@ -23,3 +24,5 @@ export default async function handler(req, res) {
   }
   res.json({ ok: true })
 }
+
+export default safe(handler)

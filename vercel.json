@@ -1,0 +1,6 @@
+{
+  "rewrites": [
+    { "source": "/b/:code", "destination": "/index.html" },
+    { "source": "/admin", "destination": "/admin/index.html" }
+  ]
+}

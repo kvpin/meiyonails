@@ -1,5 +1,5 @@
 export default {
-  content: ['./index.html', './src/**/*.{js,jsx}'],
+  content: ['./index.html', './admin/index.html', './src/**/*.{js,jsx}', './admin/src/**/*.{js,jsx}'],
   theme: {
     extend: {
       fontFamily: { sans: ['"Plus Jakarta Sans"', 'Inter', 'sans-serif'] },

@@ -1,19 +1,16 @@
-import { MongoClient } from 'mongodb'
+import { db } from './_db.js'
 
 export default async function handler(req, res) {
-  const env = {
-    MONGODB_URI: !!process.env.MONGODB_URI,
-    ADMIN_EMAIL: !!process.env.ADMIN_EMAIL,
-    ADMIN_PASSWORD: !!process.env.ADMIN_PASSWORD,
-    AUTH_SECRET: !!process.env.AUTH_SECRET,
-  }
+  const step = []
   try {
-    const c = new MongoClient(process.env.MONGODB_URI, { serverSelectionTimeoutMS: 6000 })
-    await c.connect()
-    await c.db('meiyonails').command({ ping: 1 })
-    await c.close()
-    res.json({ env, mongo: 'OK' })
+    const d = await db()
+    step.push('db() + createIndex OK')
+    await d.collection('config').findOne({ _id: 'catalog' })
+    step.push('baca OK')
+    await d.collection('config').updateOne({ _id: 'tes' }, { $set: { t: Date.now() } }, { upsert: true })
+    step.push('tulis OK')
+    res.json({ hasil: 'SEMUA OK', step })
   } catch (e) {
-    res.status(500).json({ env, mongo: 'GAGAL', error: e.message })
+    res.status(500).json({ hasil: 'GAGAL', step, error: e.message })
   }
 }

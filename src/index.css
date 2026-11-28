@@ -1,0 +1,20 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+body { @apply bg-blush text-ink font-sans; }
+
+@media print {
+  html, body { background: #fff !important; }
+  body * { visibility: hidden !important; }
+  #print-area, #print-area * {
+    visibility: visible !important;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+  #print-area {
+    position: absolute; left: 50%; top: 0; transform: translateX(-50%);
+    width: 90mm; max-width: 90mm; border: 1px solid #f5d5de !important; box-shadow: none !important;
+  }
+  @page { size: auto; margin: 8mm; }
+}
